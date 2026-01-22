@@ -1,0 +1,51 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Live Weather Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Weather Dashboard (Schema on Read)</h1>
+
+    <div id="controls">
+        <button data-window="day">Last Day</button>
+        <button data-window="week">Last Week</button>
+        <button data-window="month">Last Month</button>
+        <button data-window="year">Last Year</button>
+    </div>
+
+    <p id="window-label"></p>
+
+    <!-- Charts -->
+    <div class="chart-row">
+        <div id="temp-chart" class="chart"></div>
+        <div id="wind-chart" class="chart"></div>
+    </div>
+    <div class="chart-row">
+        <div id="winddir-chart" class="chart"></div>
+        <div id="lux-chart" class="chart"></div>
+    </div>
+    <div class="chart-row">
+        <div id="rain-chart" class="chart"></div>
+    </div>
+
+    <!-- Part 2: Extremes -->
+    <h2>Extremes (Min / Max)</h2>
+    <table id="extremes-table" border="1">
+        <thead>
+        <tr>
+            <th>Station</th>
+            <th>Metric</th>
+            <th>Min (value @ time)</th>
+            <th>Max (value @ time)</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
